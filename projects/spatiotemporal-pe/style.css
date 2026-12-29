@@ -112,11 +112,12 @@ input[type=range]::-moz-range-thumb{height:14px;width:14px;border:2px solid #fff
 dialog{padding:23px;border:1px solid var(--rule);border-radius:18px;width:min(90vw,840px);max-height:85dvh;box-shadow:0 16px 72px #08274730;color:var(--ink)}
 dialog::backdrop{background:#041e385e;backdrop-filter:blur(4px)}
 body:has(dialog[open]){overflow:hidden}
-.citation-title{margin-bottom:18px}
-.citation-title h2{font-size:1.5rem}
-.close-cite{width:38px;height:38px;font-size:1.65rem;border-radius:50%;line-height:1;color:var(--mid);background:#f1f6fb}
-.close-cite:hover{background:#e3ebf3}
-#copy-bib{margin:18px 0 0 auto}
+.citation{border-top:1px solid var(--rule);padding:30px 0 44px}
+.citation-title{margin-bottom:14px;gap:12px}
+.citation-title h2{font-size:clamp(1.5rem,2.55vw,1.95rem)}
+.close-figure{width:38px;height:38px;font-size:1.65rem;border-radius:50%;line-height:1;color:var(--mid);background:#f1f6fb}
+.close-figure:hover{background:#e3ebf3}
+#copy-bib{height:36px;padding:0 15px;font-size:.875rem;min-width:148px}
 pre{background:#f2f6fa;border-radius:12px;line-height:1.75;font-size:.875rem;padding:24px;color:#21415d;white-space:pre-wrap;overflow-wrap:anywhere}
 code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 
@@ -184,7 +185,9 @@ code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
  .player span{clip-path:inset(50%);position:absolute;width:1px;height:1px;overflow:hidden}
  .results p{margin-top:6px}
  dialog{padding:16px}
- pre{font-size:.8125rem;line-height:1.55;padding:14px}
+ .citation{padding:23px 0 28px}
+ #copy-bib{font-size:.81rem;min-width:126px;padding:0 11px}
+ pre{font-size:.8125rem;line-height:1.55;padding:14px;white-space:pre-line}
 }
 @media(max-width:374px){
  .resources{gap:6px}
@@ -198,7 +201,7 @@ code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 }
 @media print{
  .controller,.resources,.jump,.wave,#copy-bib,.call{display:none}
- .idea,.movie,.results{break-inside:avoid}
+ .idea,.movie,.results,.citation{break-inside:avoid}
  .movie video{display:none}
  .movie #cover{display:block!important;print-color-adjust:exact}
 }
