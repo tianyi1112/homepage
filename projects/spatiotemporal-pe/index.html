@@ -8,13 +8,13 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="assets/images/mark.svg">
   <link rel="help" type="text/plain" href="assets/credits.txt" title="Cover and video credits">
-  <link rel="stylesheet" href="style.css?v=cite2">
-  <script src="main.js?v=method1" defer></script>
+  <link rel="stylesheet" href="style.css?v=citation3">
+  <script src="main.js?v=citation3" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
   <symbol viewBox="0 0 24 24" id="doc"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
-  <symbol viewBox="0 0 24 24" id="cite"><path d="M3 11c0-4 2-6 7-7v3c-2 .5-3 1.6-3 4h3v8H3zm11 0c0-4 2-6 7-7v3c-2 .5-3 1.6-3 4h3v8h-7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol viewBox="0 0 24 24" id="github"><path stroke="none" fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.32-3.79-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.1 1.94 3.27 1.38.1-.72.4-1.21.71-1.49-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16A10.8 10.8 0 0 1 12 6.63c.96 0 1.92.13 2.82.38 2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.69.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.14 5.55.41.35.77 1.03.77 2.08v2.64c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></symbol>
   <symbol viewBox="0 0 24 24" id="play"><path d="M6 4.2c0-1 1.1-1.5 2-1L21 11c.8.45.8 1.55 0 2L8 20.8c-.9.5-2 0-2-1z" fill="currentColor" stroke="none"/></symbol>
   <symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
   <symbol viewBox="0 0 24 24" id="copy"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></symbol>
@@ -39,7 +39,7 @@
       <p class="equal"><sup>*</sup>Equal contribution</p>
       <div class="resources">
         <a class="pill dark" href="https://arxiv.org/pdf/2612.24951v2" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#doc"/></svg>Paper</a>
-        <button type="button" class="pill" id="show-citation" aria-haspopup="dialog" aria-controls="citation"><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>Cite Us</button>
+        <a class="pill" href="https://github.com/tianyi1112" target="_blank" rel="noopener noreferrer" title="Code coming soon. View Tianyi Shi’s GitHub profile."><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Code</a>
       </div>
     </div>
   </section>
@@ -146,12 +146,12 @@
       </div>
     </section>
   </article>
-  <dialog id="citation" aria-labelledby="cite-title">
+  <section class="wrap citation" id="citation" aria-labelledby="cite-title">
     <div class="citation-title">
-      <h2 id="cite-title">BibTeX</h2>
-      <form method="dialog"><button type="submit" aria-label="Close citation" class="close-cite">×</button></form>
+      <h2 id="cite-title">Cite Us</h2>
+      <button id="copy-bib" class="pill dark" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy BibTeX</span></button>
     </div>
-      <pre><code id="bib">@misc{shi2026spatiotemporalpe,
+    <pre><code id="bib">@misc{shi2026spatiotemporalpe,
   title         = {Observation-Adaptive Spatiotemporal Positional Encoding: A State-Space Perspective},
   author        = {Tianyi Shi and Hanqun Cao and Yuhao Li and
                    Pheng-Ann Heng and Weitao Du and Shengchao Liu},
@@ -161,10 +161,9 @@
   primaryClass  = {cs.LG},
   url           = {https://arxiv.org/abs/2612.24951}
 }</code></pre>
-    <button id="copy-bib" class="pill dark" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy BibTeX</span></button>
-  </dialog>
+  </section>
   <dialog id="figure-dialog" aria-label="Enlarged diagram">
-    <div class="zoom-bar"><form method="dialog"><button class="close-cite" aria-label="Close figure">×</button></form></div>
+    <div class="zoom-bar"><form method="dialog"><button class="close-figure" aria-label="Close figure">×</button></form></div>
     <div class="pan" tabindex="0"><img id="zoomed-obs" alt="Enlarged observation model and intrinsic time construction."></div>
   </dialog>
 </main>

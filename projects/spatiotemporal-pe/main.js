@@ -56,17 +56,6 @@
     cover.hidden=false;
   });
 
-  const dialog=$('citation');
-  $('show-citation').addEventListener('click',()=>{
-    movie.pause();
-    pauseMotion();
-    dialog.showModal();
-  });
-  dialog.addEventListener('click',e=>{
-    const rect=dialog.getBoundingClientRect();
-    if(e.target===dialog && (e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom))dialog.close();
-  });
-
   const slider=$('motion-range'), play=$('motion-play'), points=all('[data-point]');
   const ball=$('ball'),clockTrack=$('clock-track'),stateTrack=$('state-track');
   let request=null, fresh=true;
