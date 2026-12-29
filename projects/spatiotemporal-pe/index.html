@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SpatiotemporalPE · From clock time to intrinsic time</title>
+  <meta name="description" content="SpatiotemporalPE gives Transformers a time coordinate based on how much a system changes. Explore the idea through motion, molecular dynamics and video action recognition.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="assets/images/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol viewBox="0 0 24 24" id="doc"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+  <symbol viewBox="0 0 24 24" id="cite"><path d="M3 11c0-4 2-6 7-7v3c-2 .5-3 1.6-3 4h3v8H3zm11 0c0-4 2-6 7-7v3c-2 .5-3 1.6-3 4h3v8h-7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol viewBox="0 0 24 24" id="play"><path d="M6 4.2c0-1 1.1-1.5 2-1L21 11c.8.45.8 1.55 0 2L8 20.8c-.9.5-2 0-2-1z" fill="currentColor" stroke="none"/></symbol>
+  <symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="copy"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></symbol>
+  <symbol viewBox="0 0 24 24" id="check"><path d="m4 12 5 5L20 6" stroke-width="2.5"/></symbol>
+</svg>
+<a class="skip" href="#overview">Skip to project video</a>
+<main id="top">
+  <section class="masthead" aria-labelledby="project">
+    <div class="wave wave-left" aria-hidden="true"></div><div class="wave wave-right" aria-hidden="true"></div>
+    <div class="identity">
+      <h1 id="project">Spatiotemporal<span>PE</span></h1>
+      <p class="paper-name">Observation-Adaptive Spatiotemporal Positional Encoding<span class="separator">:</span> <span>A State-Space Perspective</span></p>
+      <div class="authors" aria-label="Authors">
+        <span><a href="https://tianyi1112.github.io/homepage/" target="_blank" rel="noopener">Tianyi Shi</a><sup>1,2,*</sup></span>
+        <span><a href="https://chq1155.github.io/" target="_blank" rel="noopener">Hanqun Cao</a><sup>2,*</sup></span>
+        <span><a href="https://liyuhao.com.cn/" target="_blank" rel="noopener">Yuhao Li</a><sup>1,2</sup></span>
+        <span><a href="https://www.cse.cuhk.edu.hk/people/faculty/pheng-ann-heng/" target="_blank" rel="noopener">Pheng-Ann Heng</a><sup>2</sup></span>
+        <span>Weitao Du<sup>3</sup></span>
+        <span><a href="https://chao1224.github.io/" target="_blank" rel="noopener">Shengchao Liu</a><sup>1,2</sup></span>
+      </div>
+      <p class="affil"><span><sup>1</sup>Wave Intelligence Lab</span> <span><sup>2</sup>Department of Computer Science and Engineering, The Chinese University of Hong Kong</span> <span><sup>3</sup>Individual Researcher</span></p>
+      <p class="equal"><sup>*</sup>Equal contribution</p>
+      <div class="resources">
+        <a class="pill dark" href="https://arxiv.org/pdf/2612.24951v2" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#doc"/></svg>Paper</a>
+        <button type="button" class="pill" id="show-citation" aria-haspopup="dialog" aria-controls="citation"><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap film" id="overview" aria-label="Project video">
+    <div class="movie">
+      <video id="movie" src="assets/videos/SpatiotemporalPE_promo.mp4" controls playsinline preload="metadata" aria-label="SpatiotemporalPE project overview, 46 seconds" aria-describedby="description">
+        <a href="assets/videos/SpatiotemporalPE_promo.mp4">Open the project video</a>
+      </video>
+      <button type="button" id="cover" class="cover" aria-label="Play the 46-second project video" hidden>
+        <canvas id="stars" aria-hidden="true"></canvas>
+        <span class="orb" aria-hidden="true">
+          <svg class="orbit-back" viewBox="0 0 500 500" fill="none">
+            <g stroke-linecap="round" stroke-width="1.2">
+              <ellipse cx="250" cy="250" rx="353" ry="104" transform="rotate(-24 250 250)" stroke="#5fdad1" stroke-opacity=".67"/>
+              <ellipse cx="250" cy="250" rx="312" ry="98" transform="rotate(17 250 250)" stroke="#70afff" stroke-opacity=".8"/>
+              <ellipse cx="250" cy="250" rx="382" ry="122" transform="rotate(-24 250 250)" stroke="#80d9fb" stroke-dasharray="1 7" stroke-opacity=".48"/>
+            </g>
+          </svg>
+          <img class="globe" src="assets/images/earth.webp" width="1440" height="1440" fetchpriority="high" alt="">
+          <svg class="orbit-front" viewBox="0 0 500 500" fill="none">
+            <defs>
+              <linearGradient id="o1"><stop stop-color="#58caff" stop-opacity=".57"/><stop offset=".65" stop-color="#85d3ff"/><stop offset="1" stop-color="#91acff" stop-opacity=".65"/></linearGradient>
+              <linearGradient id="o2"><stop stop-color="#52fff3" stop-opacity=".65"/><stop offset=".55" stop-color="#91f7dd"/><stop offset="1" stop-color="#32e4dc" stop-opacity=".62"/></linearGradient>
+            </defs>
+            <g transform="rotate(17 250 250)">
+              <path d="M-62 250A312 98 0 0 0 562 250" stroke="url(#o1)" stroke-width="1.65"/>
+              <circle cx="-25" cy="296.3" r="5" fill="#92cfff" class="blue-dot"/>
+              <circle cx="419" cy="332.4" r="4.4" fill="#bfe5ff" class="blue-dot"/>
+            </g>
+            <g transform="rotate(-24 250 250)">
+              <path d="M-103 250A353 104 0 0 0 603 250" stroke="url(#o2)" stroke-width="1.9"/>
+              <path d="M-132 250A382 122 0 0 0 632 250" stroke="#78ffd9" stroke-width="1.4" opacity=".66" stroke-dasharray="1 7" stroke-linecap="round"/>
+              <circle cx="79" cy="341" r="6.4" fill="#8fffe2" class="green-dot"/>
+              <circle cx="416" cy="341.8" r="4" fill="#cafff7" class="green-dot"/>
+            </g>
+          </svg>
+        </span>
+        <span class="cover-text">
+          <span class="cover-title">From <span>clock time</span><br>to <em>intrinsic time</em></span>
+          <span class="call"><span class="play-dot"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span><span>Play video</span><span class="duration">0:46</span></span>
+        </span>
+      </button>
+      <p id="description" class="sr">Earth’s rotation illustrates clock time. A rolling ball covers equal distances in unequal durations. A video patch combines spatial position and intrinsic time for attention. The final scene compares a reference molecular trajectory with a prediction.</p>
+    </div>
+    <div class="film-error" hidden>Open the <a href="assets/videos/SpatiotemporalPE_promo.mp4">video file</a> in your media player.</div>
+  </section>
+
+  <article class="wrap">
+    <section id="intrinsic" class="idea">
+      <div class="explanation">
+        <h2>What is intrinsic time?</h2>
+        <p>Spatiotemporal perception is central to physical intelligence. Existing approaches focus primarily on the spatial structure of observations and adopt <strong class="blue">clock time</strong> as the time coordinate. Clock time is measured by reference to physical processes external to the system being modeled, such as Earth’s rotation or atomic transitions in <span class="isotope">cesium-133</span>. Yet elapsed time does not necessarily reflect the magnitude of state changes in the system.</p>
+        <p>To address this limitation, we introduce an <strong class="green">intrinsic time</strong> coordinate whose increments depend on the magnitude of the system’s own state changes. We use a state-space model to estimate these increments from noisy observations and accumulate them to obtain intrinsic time. We then combine intrinsic time with spatial coordinates to form SpatiotemporalPE, a positional encoding for Transformers.</p>
+      </div>
+      <figure class="motion frame" aria-label="Illustration of a ball rolling down a ramp. Position is the state in this example.">
+        <div class="readouts">
+          <span class="figure-label">Ball position</span>
+          <div class="jump" role="group" aria-label="Jump to a position">
+            <button data-point="0" aria-label="Point A">A</button><button data-point="240" aria-label="Point B" aria-pressed="true">B</button><button data-point="300" aria-label="Point C">C</button>
+          </div>
+        </div>
+        <div class="ramp-stage" aria-hidden="true">
+          <div class="ramp"><div class="rail"></div>
+            <div class="shadow-ball" style="left:0"></div><div class="shadow-ball" style="left:50%"></div><div class="shadow-ball" style="left:100%"></div>
+            <div class="ball" id="ball"></div>
+            <span class="pin" style="left:0">A</span><span class="pin" style="left:50%">B</span><span class="pin" style="left:100%">C</span>
+          </div>
+        </div>
+        <div class="rulers">
+          <div class="axis green" id="state-track" style="--mid:50%;--at:50%">
+            <div class="track-caption">Intrinsic time</div>
+            <div class="ruler" aria-hidden="true"><span>A</span><span>B</span><span>C</span><b></b></div><output id="state-now" aria-label="Intrinsic time">50%</output>
+          </div>
+          <div class="axis blue" id="clock-track" style="--mid:80%;--at:80%">
+            <div class="track-caption">Clock time</div>
+            <div class="ruler" aria-hidden="true"><span>A</span><span>B</span><span>C</span><b></b></div><output id="clock-now" aria-label="Clock time">2.40 s</output>
+          </div>
+        </div>
+        <div class="controller">
+          <button id="motion-play" class="player"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>Play</span></button>
+          <input type="range" id="motion-range" min="0" max="300" step="1" value="240" aria-label="Elapsed time in the rolling ball example" aria-valuetext="2.40 seconds">
+          <span class="end-label">3.00 s</span>
+        </div>
+      </figure>
+    </section>
+    <section id="results" class="results" aria-label="Key results">
+      <div>
+        <h2>Molecular dynamics</h2>
+        <p>Across three MISATO benchmarks, SpatiotemporalPE reduced mean absolute error by <a href="https://arxiv.org/pdf/2612.24951v2#page=8" target="_blank" rel="noopener">up to 10.9%</a> relative to the strongest baseline on each.</p>
+      </div>
+      <div>
+        <h2>Video action recognition</h2>
+        <p>On HMDB51, mean top-1 accuracy across three splits rose from <strong>48.63%</strong> with VideoMAE to <a href="https://arxiv.org/pdf/2612.24951v2#page=9" target="_blank" rel="noopener">50.26%</a> with SpatiotemporalPE.</p>
+      </div>
+    </section>
+  </article>
+  <dialog id="citation" aria-labelledby="cite-title">
+    <div class="citation-title">
+      <h2 id="cite-title">BibTeX</h2>
+      <form method="dialog"><button type="submit" aria-label="Close citation" class="close-cite">×</button></form>
+    </div>
+      <pre><code id="bib">@misc{shi2026spatiotemporalpe,
+  title         = {Observation-Adaptive Spatiotemporal Positional Encoding: A State-Space Perspective},
+  author        = {Tianyi Shi and Hanqun Cao and Yuhao Li and
+                   Pheng-Ann Heng and Weitao Du and Shengchao Liu},
+  year          = {2026},
+  eprint        = {2612.24951},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.24951}
+}</code></pre>
+    <button id="copy-bib" class="pill dark" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy BibTeX</span></button>
+    <div class="media-note">
+      <p>The cover and video use Earth textures adapted from <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
+      <a class="download" href="assets/videos/SpatiotemporalPE_promo.mp4" download>Download video</a>
+    </div>
+  </dialog>
+</main>
+</body>
+</html>
