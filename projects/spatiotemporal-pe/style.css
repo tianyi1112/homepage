@@ -32,7 +32,8 @@ sup{vertical-align:super;font-size:.68em;line-height:0}
 .resources{gap:12px;margin-top:16px}
 .pill{width:max-content;gap:8px;padding:0 20px;height:42px;border:1px solid #cdd8e3;background:#fff;font-size:.956rem;border-radius:30px;font-weight:550;letter-spacing:-.01em;transition:background .18s,border-color .18s,transform .18s}
 .pill.dark,.player{background:var(--ink);color:#fff;border-color:var(--ink)}
-.pill:hover{border-color:#8fa8c0;background:#f5f8fb;transform:translateY(-1px)}
+.pill:disabled{cursor:default;color:var(--light);background:#f7f9fc}
+.pill:not(:disabled):hover{border-color:#8fa8c0;background:#f5f8fb;transform:translateY(-1px)}
 .dark:hover,.player:hover{background:#24496c;border-color:#24496c}
 .film{position:relative;scroll-margin-top:12px}
 .movie{position:relative;width:100%;aspect-ratio:16/9;background:#06152c;border-radius:20px;isolation:isolate;overflow:hidden;box-shadow:0 6px 10px -5px #09213b12,0 22px 45px -24px #05295842}
