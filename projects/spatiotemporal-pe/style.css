@@ -206,3 +206,22 @@ code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
  .movie video{display:none}
  .movie #cover{display:block!important;print-color-adjust:exact}
 }
+
+.method{padding:31px 0 30px;border-top:1px solid var(--rule);scroll-margin-top:14px}
+.method h2{font-size:clamp(1.5rem,2.55vw,1.95rem);line-height:1.2}
+.method p{font-size:1rem;line-height:1.55;margin-top:10px}
+.figure-view{display:block;cursor:zoom-in;width:min(100%,818px);margin:23px auto 0}
+.figure-view img{width:100%;height:auto;display:block}
+.method figcaption{max-width:780px;line-height:1.5;font-size:.91rem;margin:14px auto 0;text-align:center;color:var(--light)}
+.method figcaption a{color:var(--blue);white-space:nowrap}
+.method figcaption a:hover{text-decoration:underline}
+#figure-dialog{width:min(96vw,1440px);max-width:96vw;padding:14px 16px 16px;max-height:95dvh}
+.zoom-bar{display:flex;align-items:center;justify-content:flex-end;padding-bottom:6px}
+.zoom-bar button{flex:none}
+.pan{display:block;max-height:calc(95dvh - 90px);overflow:auto;overscroll-behavior:contain}
+.pan img{display:block;width:100%;min-width:950px;height:auto}
+@media(max-width:760px){
+.method{padding:25px 0 22px}
+.method figcaption{text-align:left}
+#figure-dialog{padding:12px}
+}

@@ -141,3 +141,12 @@
     },2300);
   });
 })();
+
+(()=>{
+  const dialog=document.getElementById('figure-dialog'),img=document.getElementById('obs-diff');
+  document.querySelector('.figure-view').addEventListener('click',()=>{
+    document.getElementById('zoomed-obs').src=img.src;
+    dialog.showModal();
+  });
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+})();

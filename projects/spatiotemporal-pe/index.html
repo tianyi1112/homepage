@@ -7,8 +7,8 @@
   <meta name="description" content="SpatiotemporalPE gives Transformers a time coordinate based on how much a system changes. Explore the idea through motion, molecular dynamics and video action recognition.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="assets/images/mark.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=method1">
+  <script src="main.js?v=method1" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -91,7 +91,7 @@
       <div class="explanation">
         <h2>What is intrinsic time?</h2>
         <p>Spatiotemporal perception is central to physical intelligence. Existing approaches focus primarily on the spatial structure of observations and adopt <strong class="blue">clock time</strong> as the time coordinate. Clock time is measured by reference to physical processes external to the system being modeled, such as Earth’s rotation or atomic transitions in <span class="isotope">cesium-133</span>. Yet elapsed time does not necessarily reflect the magnitude of state changes in the system.</p>
-        <p>To address this limitation, we introduce an <strong class="green">intrinsic time</strong> coordinate whose increments depend on the magnitude of the system’s own state changes. We use a state-space model to estimate these increments from noisy observations and accumulate them to obtain intrinsic time. We then combine intrinsic time with spatial coordinates to form SpatiotemporalPE, a positional encoding for Transformers.</p>
+        <p>To address this limitation, we introduce an <strong class="green">intrinsic time</strong> coordinate whose increments depend on the magnitude of the system’s own state changes. SpatiotemporalPE combines this time coordinate with spatial coordinates to encode the position of each token in a Transformer.</p>
       </div>
       <figure class="motion frame" aria-label="Illustration of a ball rolling down a ramp. Position is the state in this example.">
         <div class="readouts">
@@ -122,6 +122,16 @@
           <input type="range" id="motion-range" min="0" max="300" step="1" value="240" aria-label="Elapsed time in the rolling ball example" aria-valuetext="2.40 seconds">
           <span class="end-label">3.00 s</span>
         </div>
+      </figure>
+    </section>
+    <section id="method" class="method" aria-labelledby="method-title">
+      <h2 id="method-title">How do we estimate intrinsic time?</h2>
+      <p>We model each observation as the underlying state plus noise. We estimate each time increment by locally averaging squared differences between successive observations and correcting for noise. Summing these increments gives intrinsic time.</p>
+      <figure>
+        <button class="figure-view" type="button" aria-label="Enlarge diagram" aria-haspopup="dialog" aria-controls="figure-dialog">
+          <img id="obs-diff" width="4112" height="2334" src="assets/images/ObsDiff.png" alt="Each observation combines the underlying state with noise. A scaling coefficient maps the external interval to an intrinsic interval that reflects the expected squared change in state.">
+        </button>
+        <figcaption>Under our state-space model, each intrinsic time interval is proportional to the expected squared magnitude of the state change. <a href="https://arxiv.org/html/2612.24951v2#S4" rel="noopener" target="_blank">See Section 4 ↗</a></figcaption>
       </figure>
     </section>
     <section id="results" class="results" aria-label="Key results">
@@ -155,6 +165,10 @@
       <p>The cover and video use Earth textures adapted from <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
       <a class="download" href="assets/videos/SpatiotemporalPE_promo.mp4" download>Download video</a>
     </div>
+  </dialog>
+  <dialog id="figure-dialog" aria-label="Enlarged diagram">
+    <div class="zoom-bar"><form method="dialog"><button class="close-cite" aria-label="Close figure">×</button></form></div>
+    <div class="pan" tabindex="0"><img id="zoomed-obs" alt="Enlarged observation model and intrinsic time construction."></div>
   </dialog>
 </main>
 </body>
