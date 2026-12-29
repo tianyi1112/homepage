@@ -23,7 +23,7 @@ h1 span{background:linear-gradient(106deg,#146abc 6%,#0587a6 48%,#049b77 94%);-w
 .paper-name{font:500 clamp(1.1rem,1.63vw,1.34rem)/1.4 var(--display);letter-spacing:-.021em;margin:9px auto 0;color:#2b425a;text-wrap:balance}
 .authors{font-size:1.08rem;flex-wrap:wrap;gap:8px 22px;line-height:1.36;margin:17px auto 0;color:#1a446b;letter-spacing:-.008em}
 .authors a,.inline{color:#0968af}
-.authors a:hover,.inline:hover,.media-note a:hover{text-decoration:underline;text-underline-offset:3px}
+.authors a:hover,.inline:hover{text-decoration:underline;text-underline-offset:3px}
 sup{vertical-align:super;font-size:.68em;line-height:0}
 .authors sup{margin-left:2px;font-size:.67em;color:#445b73}
 .affil{line-height:1.6;gap:2px 18px;flex-wrap:wrap;color:#465d73;font-size:.905rem;margin-top:10px}
@@ -112,9 +112,7 @@ input[type=range]::-moz-range-thumb{height:14px;width:14px;border:2px solid #fff
 dialog{padding:23px;border:1px solid var(--rule);border-radius:18px;width:min(90vw,840px);max-height:85dvh;box-shadow:0 16px 72px #08274730;color:var(--ink)}
 dialog::backdrop{background:#041e385e;backdrop-filter:blur(4px)}
 body:has(dialog[open]){overflow:hidden}
-.citation-title{margin-bottom:8px}
-#cite-note{font-size:.98rem;line-height:1.5;margin-bottom:18px;color:var(--mid)}
-#citation pre{max-height:42dvh;overflow:auto}
+.citation-title{margin-bottom:18px}
 .citation-title h2{font-size:1.5rem}
 .close-cite{width:38px;height:38px;font-size:1.65rem;border-radius:50%;line-height:1;color:var(--mid);background:#f1f6fb}
 .close-cite:hover{background:#e3ebf3}
@@ -122,10 +120,6 @@ body:has(dialog[open]){overflow:hidden}
 pre{background:#f2f6fa;border-radius:12px;line-height:1.75;font-size:.875rem;padding:24px;color:#21415d;white-space:pre-wrap;overflow-wrap:anywhere}
 code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 
-.media-note{display:flex;gap:9px 18px;flex-wrap:wrap;align-items:baseline;margin-top:20px;padding-top:15px;border-top:1px solid var(--rule);justify-content:space-between}
-.media-note p{color:var(--light);font-size:.82rem;line-height:1.55}
-.media-note a{color:#1769a4}
-.download{font-size:.9rem;font-weight:500;white-space:nowrap}
 @media(min-width:950px) and (max-height:800px){
  .masthead{padding-top:32px;padding-bottom:25px}
  h1{font-size:3.92rem}
@@ -203,7 +197,7 @@ code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
  *{transition:none!important}
 }
 @media print{
- .controller,.resources,.jump,.wave,.download,#copy-bib,.call{display:none}
+ .controller,.resources,.jump,.wave,#copy-bib,.call{display:none}
  .idea,.movie,.results{break-inside:avoid}
  .movie video{display:none}
  .movie #cover{display:block!important;print-color-adjust:exact}
