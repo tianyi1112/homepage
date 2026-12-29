@@ -112,7 +112,9 @@ input[type=range]::-moz-range-thumb{height:14px;width:14px;border:2px solid #fff
 dialog{padding:23px;border:1px solid var(--rule);border-radius:18px;width:min(90vw,840px);max-height:85dvh;box-shadow:0 16px 72px #08274730;color:var(--ink)}
 dialog::backdrop{background:#041e385e;backdrop-filter:blur(4px)}
 body:has(dialog[open]){overflow:hidden}
-.citation-title{margin-bottom:18px}
+.citation-title{margin-bottom:8px}
+#cite-note{font-size:.98rem;line-height:1.5;margin-bottom:18px;color:var(--mid)}
+#citation pre{max-height:42dvh;overflow:auto}
 .citation-title h2{font-size:1.5rem}
 .close-cite{width:38px;height:38px;font-size:1.65rem;border-radius:50%;line-height:1;color:var(--mid);background:#f1f6fb}
 .close-cite:hover{background:#e3ebf3}
